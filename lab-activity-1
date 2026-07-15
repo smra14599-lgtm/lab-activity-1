@@ -1,0 +1,212 @@
+package com.example.businesscard
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+class MainActivity : ComponentActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        setContent {
+            MaterialTheme {
+                Surface(
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    BusinessCard()
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun BusinessCard() {
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFFEAF4FF))
+    ) {
+
+        // Decorative background circles
+
+        Box(
+            modifier = Modifier
+                .size(220.dp)
+                .offset(x = (-70).dp, y = (-70).dp)
+                .clip(CircleShape)
+                .background(
+                    Color(0xFF90CAF9).copy(alpha = 0.35f)
+                )
+        )
+
+        Box(
+            modifier = Modifier
+                .size(140.dp)
+                .offset(x = 280.dp, y = 40.dp)
+                .clip(CircleShape)
+                .background(
+                    Color(0xFF64B5F6).copy(alpha = 0.30f)
+                )
+        )
+
+        Box(
+            modifier = Modifier
+                .size(180.dp)
+                .offset(x = (-50).dp, y = 650.dp)
+                .clip(CircleShape)
+                .background(
+                    Color(0xFF42A5F5).copy(alpha = 0.25f)
+                )
+        )
+
+        Box(
+            modifier = Modifier
+                .size(250.dp)
+                .offset(x = 250.dp, y = 600.dp)
+                .clip(CircleShape)
+                .background(
+                    Color(0xFF1E88E5).copy(alpha = 0.20f)
+                )
+        )
+
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(24.dp),
+
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+
+
+            Box(
+                modifier = Modifier
+                    .size(150.dp)
+                    .clip(CircleShape)
+                    .background(Color(0xFF1976D2))
+                    .border(
+                        width = 4.dp,
+                        color = Color.White,
+                        shape = CircleShape
+                    ),
+
+                contentAlignment = Alignment.Center
+            ) {
+
+                Text(
+                    text = "SM",
+                    color = Color.White,
+                    fontSize = 42.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+
+
+            Spacer(
+                modifier = Modifier.height(20.dp)
+            )
+
+
+            Text(
+                text = "Sean Mikel Ra",
+                fontSize = 28.sp,
+                fontWeight = FontWeight.Bold
+            )
+
+
+            Text(
+                text = "IT Student",
+                fontSize = 18.sp,
+                color = Color.Gray
+            )
+
+
+            Spacer(
+                modifier = Modifier.height(30.dp)
+            )
+
+
+            ContactRow(
+                "📞",
+                "+63 912 345 6789"
+            )
+
+            ContactRow(
+                "📧",
+                "seanmikel@gmail.com"
+            )
+
+            ContactRow(
+                "💻",
+                "github.com/seanmikel"
+            )
+
+            ContactRow(
+                "📍",
+                "Cagayan de Oro City"
+            )
+        }
+    }
+}
+
+
+@Composable
+fun ContactRow(
+    icon: String,
+    info: String
+) {
+
+    Row(
+        modifier = Modifier
+            .padding(vertical = 8.dp),
+
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+
+        Text(
+            text = icon,
+            fontSize = 22.sp
+        )
+
+
+        Spacer(
+            modifier = Modifier.width(12.dp)
+        )
+
+
+        Text(
+            text = info,
+            fontSize = 17.sp
+        )
+    }
+}
+
+
+@Preview(showBackground = true)
+@Composable
+fun BusinessCardPreview() {
+
+    MaterialTheme {
+        BusinessCard()
+    }
+}
